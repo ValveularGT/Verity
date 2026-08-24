@@ -4,9 +4,10 @@ Verity is a public remake of my older private Verity mod for Gorilla Tag. It add
 
 ## Credits
 
-- **picoatblep**: Public remake and original private Verity mod.
+- **Me**: Public remake and original private Verity mod.
 - **ThatMob**: Creator of Verity and the original Verity horror concept.
-- **SuperCatCraze**: The Verity YouTuber version is a fork of my private Verity mod. It was made for the Gorilla Tag modding server competition.
+- **SuperCatCraze**: The Verity YouTuber version is a fork of my private Verity mod.
+-  It was made for the Gorilla Tag modding server competition.
 
 This project is an independent fan remake. It is not an official ThatMob release.
 
