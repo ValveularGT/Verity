@@ -14,7 +14,7 @@ This project is an independent fan remake. It is not an official ThatMob release
 ## Installation
 
 1. Install BepInEx and Utilla for Gorilla Tag.
-2. Copy `Verity.dll` and `Utilla.dll` into `Gorilla Tag/BepInEx/plugins/`.
+2. Copy `Verity.dll` and `Utilla.dll` from https://github.com/sirkingbinx/Utilla/releases/latest into `Gorilla Tag/BepInEx/plugins/`.
 3. Start Gorilla Tag once so BepInEx creates the config file.
 4. Open `Gorilla Tag/BepInEx/config/org.peaker.verity.cfg`.
 5. Add your Groq API key to `GroqApiKey`. Create a key at <https://console.groq.com/keys>.
