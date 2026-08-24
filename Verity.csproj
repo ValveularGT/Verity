@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Verity</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net472</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>15.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472" Version="1.0.3" PrivateAssets="All" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Verity.Assets.verity" />
+    <EmbeddedResource Include="Verity.Assets.verity" LogicalName="Verity.Assets.verity" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Utilla"><HintPath>/tmp/verity-references/Utilla.dll</HintPath></Reference>
+    <Reference Include="BepInEx"><HintPath>/tmp/verity-references/BepInEx.dll</HintPath></Reference>
+    <Reference Include="UnityEngine"><HintPath>/tmp/verity-references/UnityEngine.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>/home/pico/.steam/steam/steamapps/common/Gorilla Tag/Gorilla Tag_Data/Managed/UnityEngine.IMGUIModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.AssetBundleModule"><HintPath>/tmp/verity-references/UnityEngine.AssetBundleModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>/tmp/verity-references/UnityEngine.CoreModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>/tmp/verity-references/UnityEngine.AudioModule.dll</HintPath></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>/tmp/verity-references/Assembly-CSharp.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>/tmp/verity-references/UnityEngine.PhysicsModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.UnityWebRequestModule"><HintPath>/tmp/verity-references/UnityEngine.UnityWebRequestModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>/tmp/verity-references/UnityEngine.UI.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>/tmp/verity-references/UnityEngine.UIModule.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>/tmp/verity-references/UnityEngine.TextRenderingModule.dll</HintPath></Reference>
+    <Reference Include="System.Core">
+      <HintPath>/usr/lib/mono/4.5/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.InputSystem"><HintPath>/tmp/verity-references/Unity.InputSystem.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>/tmp/verity-references/UnityEngine.ImageConversionModule.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>
