@@ -25,7 +25,7 @@ This project is an independent fan remake. It is not an official ThatMob release
 1. Open the Utilla gamemode selector.
 2. Choose **Verity** and join the room.
 3. Make sure Windows Speech to Text is enabled if you want to use voice input.
-4. Say **“Hey Verity”** followed by a question or sentence. Verity detects her name anywhere in the sentence.
+4. Say **“Hey Verity”** followed by a question or sentence. Verity detects its name anywhere in the sentence.
 5. Verity will appear in front of you, follow you, and answer with voice.
 
 Fish Audio is optional. Add a Fish Audio API key to `FishAudioApiKey` to use the configured voice ID. If the key is blank, Verity falls back to Windows TTS.
