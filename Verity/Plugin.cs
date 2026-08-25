@@ -97,6 +97,12 @@ public class Plugin : BaseUnityPlugin
 
 	private float _lastWakeTime = -10f;
 
+	private const float InitialRestartDelay = 1f;
+
+	private const float MaxRestartDelay = 30f;
+
+	private float _restartDelay = InitialRestartDelay;
+
 	public static Plugin Instance { get; private set; }
 
 	public static VerityStage CurrentStage { get; private set; }
@@ -277,6 +283,7 @@ public class Plugin : BaseUnityPlugin
 				ShowSpeechWarning();
 			};
 			_dictation.Start();
+			_restartDelay = InitialRestartDelay;
 			HideSpeechWarning();
 			Logger.LogInfo((object)"Speech recognition is ready. Say 'Hey Verity' followed by your message.");
 		}
@@ -290,6 +297,7 @@ public class Plugin : BaseUnityPlugin
 	private void OnDictationResult(string text, ConfidenceLevel confidence)
 	{
 		Logger.LogInfo((object)$"Heard: \"{text}\" ({confidence})");
+		_restartDelay = InitialRestartDelay;
 		string normalizedText = text.ToLowerInvariant().Trim();
 		if (ContainsWakeWord(normalizedText) && (normalizedText != _lastWakePhrase || Time.realtimeSinceStartup - _lastWakeTime > 2f))
 		{
@@ -378,6 +386,23 @@ public class Plugin : BaseUnityPlugin
 	private IEnumerator RestartDictationNextFrame()
 	{
 		yield return null;
+		float deadline = Time.realtimeSinceStartup + 5f;
+		while (_dictation != null && (int)_dictation.Status == 1 && Time.realtimeSinceStartup < deadline)
+		{
+			yield return null;
+		}
+		if (_dictation == null)
+		{
+			yield break;
+		}
+		if ((int)_dictation.Status == 2)
+		{
+			Logger.LogError((object)"Dictation is in a failed state. Enable Windows 'Online speech recognition' and check your microphone.");
+			ShowSpeechWarning();
+			yield break;
+		}
+		yield return new WaitForSecondsRealtime(_restartDelay);
+		_restartDelay = Mathf.Min(_restartDelay * 2f, MaxRestartDelay);
 		RestartDictation();
 	}
 
@@ -385,7 +410,7 @@ public class Plugin : BaseUnityPlugin
 	{
 		try
 		{
-			if (_dictation != null && (int)_dictation.Status != 1)
+			if (_dictation != null && (int)_dictation.Status == 0)
 			{
 				_dictation.Start();
 				HideSpeechWarning();

@@ -1,3 +1,0 @@
-/home/pico/Documents/Verity/obj/Debug/net10.0/Verity.csproj.AssemblyReference.cache
-/home/pico/Documents/Verity/obj/Debug/net10.0/Verity.GeneratedMSBuildEditorConfig.editorconfig
-/home/pico/Documents/Verity/obj/Debug/net10.0/Verity.csproj.CoreCompileInputs.cache
