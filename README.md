@@ -16,7 +16,7 @@ This project is an independent fan remake. It is not an official ThatMob release
 1. Install BepInEx and Utilla for Gorilla Tag.
 2. Copy `Verity.dll` and `Utilla.dll` from https://github.com/sirkingbinx/Utilla/releases/latest into `Gorilla Tag/BepInEx/plugins/`.
 3. Start Gorilla Tag once so BepInEx creates the config file.
-4. Open `Gorilla Tag/BepInEx/config/org.peaker.verity.cfg`.
+4. Open `Gorilla Tag/BepInEx/config/org.blepgames.verity.cfg`.
 5. Add your Groq API key to `GroqApiKey`. Create a key at <https://console.groq.com/keys>.
 6. Save the config and restart Gorilla Tag.
 
@@ -34,6 +34,6 @@ Verity only runs while the Verity gamemode is active. Leaving the gamemode stops
 
 ## Troubleshooting
 
-- If voice input does not work, enable Windows Speech to Text in Windows Settings when the Verity warning appears.
+- Speech recognition sessions can end after a period of silence. Verity restarts them automatically. If it still does not hear you, enable Windows Speech Recognition and Online speech recognition in Windows Settings, then check your microphone.
 - If Verity does not answer, check that `GroqApiKey` is filled in and that the game has an internet connection.
 - Check the BepInEx console for errors after launching the game.

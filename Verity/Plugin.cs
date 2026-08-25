@@ -43,6 +43,10 @@ public class Plugin : BaseUnityPlugin
 
 	private DictationRecognizer _dictation;
 
+	private Coroutine _dictationRestart;
+
+	private bool _stoppingDictation;
+
 	private volatile bool _spawnQueued;
 
 	private GameObject _verityInstance;
@@ -272,17 +276,10 @@ public class Plugin : BaseUnityPlugin
 
 	private void SetupDictation()
 	{
+		_stoppingDictation = false;
 		try
 		{
-			_dictation = new DictationRecognizer();
-			_dictation.DictationResult += new DictationRecognizer.DictationResultDelegate(OnDictationResult);
-			_dictation.DictationComplete += new DictationRecognizer.DictationCompletedDelegate(OnDictationComplete);
-			_dictation.DictationError += (DictationRecognizer.DictationErrorHandler)delegate(string err, int _)
-			{
-				Logger.LogError((object)("Dictation error: " + err));
-				ShowSpeechWarning();
-			};
-			_dictation.Start();
+			StartDictationRecognizer();
 			_restartDelay = InitialRestartDelay;
 			HideSpeechWarning();
 			Logger.LogInfo((object)"Speech recognition is ready. Say 'Hey Verity' followed by your message.");
@@ -291,6 +288,25 @@ public class Plugin : BaseUnityPlugin
 		{
 			Logger.LogError((object)("Could not start DictationRecognizer. Check your microphone. " + ex));
 			ShowSpeechWarning();
+		}
+	}
+
+	private void StartDictationRecognizer()
+	{
+		_dictation = new DictationRecognizer();
+		_dictation.DictationResult += new DictationRecognizer.DictationResultDelegate(OnDictationResult);
+		_dictation.DictationComplete += new DictationRecognizer.DictationCompletedDelegate(OnDictationComplete);
+		_dictation.DictationError += new DictationRecognizer.DictationErrorHandler(OnDictationError);
+		_dictation.Start();
+	}
+
+	private void OnDictationError(string error, int hresult)
+	{
+		Logger.LogError((object)$"Dictation error: {error} (0x{hresult:X8})");
+		if (_inVerityGamemode && !_stoppingDictation)
+		{
+			ShowSpeechWarning();
+			ScheduleDictationRestart();
 		}
 	}
 
@@ -375,50 +391,48 @@ public class Plugin : BaseUnityPlugin
 
 	private void OnDictationComplete(DictationCompletionCause cause)
 	{
-		if ((int)cause > 0)
+		if (_stoppingDictation || !_inVerityGamemode)
 		{
-			Logger.LogWarning((object)$"Dictation stopped unexpectedly: {cause}");
-			ShowSpeechWarning();
+			return;
 		}
-		((MonoBehaviour)this).StartCoroutine(RestartDictationNextFrame());
+
+		// Windows ends a dictation session after silence. Canceled is normal here;
+		// create a fresh recognizer instead of trying to reuse the completed one.
+		Logger.LogInfo((object)$"Dictation session ended ({cause}); restarting speech recognition.");
+		ScheduleDictationRestart();
 	}
 
-	private IEnumerator RestartDictationNextFrame()
+	private void ScheduleDictationRestart()
 	{
-		yield return null;
-		float deadline = Time.realtimeSinceStartup + 5f;
-		while (_dictation != null && (int)_dictation.Status == 1 && Time.realtimeSinceStartup < deadline)
+		if (_dictationRestart == null && _inVerityGamemode && !_stoppingDictation)
 		{
-			yield return null;
+			_dictationRestart = ((MonoBehaviour)this).StartCoroutine(RestartDictation());
 		}
-		if (_dictation == null)
+	}
+
+	private IEnumerator RestartDictation()
+	{
+		yield return new WaitForSecondsRealtime(Mathf.Min(_restartDelay, 2f));
+		_dictationRestart = null;
+		if (!_inVerityGamemode || _stoppingDictation)
 		{
 			yield break;
 		}
-		if ((int)_dictation.Status == 2)
-		{
-			Logger.LogError((object)"Dictation is in a failed state. Enable Windows 'Online speech recognition' and check your microphone.");
-			ShowSpeechWarning();
-			yield break;
-		}
-		yield return new WaitForSecondsRealtime(_restartDelay);
-		_restartDelay = Mathf.Min(_restartDelay * 2f, MaxRestartDelay);
-		RestartDictation();
-	}
 
-	private void RestartDictation()
-	{
+		DisposeDictation();
 		try
 		{
-			if (_dictation != null && (int)_dictation.Status == 0)
-			{
-				_dictation.Start();
-				HideSpeechWarning();
-			}
+			StartDictationRecognizer();
+			_restartDelay = InitialRestartDelay;
+			HideSpeechWarning();
+			Logger.LogInfo((object)"Speech recognition restarted.");
 		}
 		catch (Exception ex)
 		{
 			Logger.LogWarning((object)("Dictation restart failed: " + ex.Message));
+			ShowSpeechWarning();
+			_restartDelay = Mathf.Min(_restartDelay * 2f, MaxRestartDelay);
+			ScheduleDictationRestart();
 		}
 	}
 
@@ -1099,6 +1113,17 @@ public class Plugin : BaseUnityPlugin
 
 	private void StopDictation()
 	{
+		_stoppingDictation = true;
+		if (_dictationRestart != null)
+		{
+			((MonoBehaviour)this).StopCoroutine(_dictationRestart);
+			_dictationRestart = null;
+		}
+		DisposeDictation();
+	}
+
+	private void DisposeDictation()
+	{
 		if (_dictation == null)
 		{
 			return;
@@ -1111,6 +1136,7 @@ public class Plugin : BaseUnityPlugin
 			}
 			_dictation.DictationResult -= new DictationRecognizer.DictationResultDelegate(OnDictationResult);
 			_dictation.DictationComplete -= new DictationRecognizer.DictationCompletedDelegate(OnDictationComplete);
+			_dictation.DictationError -= new DictationRecognizer.DictationErrorHandler(OnDictationError);
 			_dictation.Dispose();
 		}
 		catch
