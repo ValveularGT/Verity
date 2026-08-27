@@ -1,39 +1,42 @@
 # Verity
 
-Verity is a public remake of my older private Verity mod for Gorilla Tag. It adds an AI companion that can follow the player, react to the game, and speak using optional Fish Audio or Windows text to speech.
+Verity is a Gorilla Tag mod. It adds an AI robot that follows you, listens to you, and talks back. It is a public remake of my old private Verity mod.
 
 ## Credits
 
-- **Me**: Public remake and original private Verity mod.
-- **ThatMob**: Creator of Verity and the original Verity horror concept.
-- **SuperCatCraze**: The Verity YouTuber version is a fork of my private Verity mod.
--  It was made for the Gorilla Tag modding server competition.
+- **Me**: this public remake, and the original private Verity mod.
+- **ThatMob**: made Verity and the Verity horror idea.
+- **SuperCatCraze**: the Verity YouTuber version is a fork of my private mod, made for the Gorilla Tag modding server competition.
 
-This project is an independent fan remake. It is not an official ThatMob release.
+This is a fan mod. It is not made by ThatMob.
 
-## Installation
+## Install
 
 1. Install BepInEx and Utilla for Gorilla Tag.
-2. Copy `Verity.dll` and `Utilla.dll` from https://github.com/sirkingbinx/Utilla/releases/latest into `Gorilla Tag/BepInEx/plugins/`.
-3. Start Gorilla Tag once so BepInEx creates the config file.
+2. Get `Verity.dll` and `Utilla.dll` from https://github.com/sirkingbinx/Utilla/releases/latest and put them in `Gorilla Tag/BepInEx/plugins/`.
+3. Start Gorilla Tag once. This makes the config file.
 4. Open `Gorilla Tag/BepInEx/config/org.blepgames.verity.cfg`.
-5. Add your Groq API key to `GroqApiKey`. Create a key at <https://console.groq.com/keys>.
-6. Save the config and restart Gorilla Tag.
+5. Get a free Groq key at <https://console.groq.com/keys> and paste it into `GroqApiKey`.
+6. Save the file and start the game again.
 
 ## How to use
 
-1. Open the Utilla gamemode selector.
-2. Choose **Verity** and join the room.
-3. Make sure Windows Speech to Text is enabled if you want to use voice input.
-4. Say **“Hey Verity”** followed by a question or sentence. Verity detects its name anywhere in the sentence.
-5. Verity will appear in front of you, follow you, and answer with voice.
+1. Open the Utilla gamemode picker.
+2. Pick **Verity** and join a room.
+3. Turn on Windows Speech to Text if you want to talk to it.
+4. Say **"Hey Verity"** and then whatever you want. It hears its name anywhere in the sentence.
+5. Verity shows up in front of you, follows you, and answers out loud.
 
-Fish Audio is optional. Add a Fish Audio API key to `FishAudioApiKey` to use the configured voice ID. If the key is blank, Verity falls back to Windows TTS.
+Verity only runs in the Verity gamemode. Leave the gamemode and it stops listening and goes away.
 
-Verity only runs while the Verity gamemode is active. Leaving the gamemode stops speech recognition and removes Verity.
+Fish Audio voice is optional. Put a key in `FishAudioApiKey` to use it. Leave it blank and Verity uses the Windows voice instead.
 
-## Troubleshooting
+## Problems
 
-- Speech recognition sessions can end after a period of silence. Verity restarts them automatically. If it still does not hear you, enable Windows Speech Recognition and Online speech recognition in Windows Settings, then check your microphone.
-- If Verity does not answer, check that `GroqApiKey` is filled in and that the game has an internet connection.
-- Check the BepInEx console for errors after launching the game.
+- Windows stops listening after quiet time. Verity turns it back on by itself. If it still cannot hear you, turn on Windows Speech Recognition and Online speech recognition in Windows Settings, then check your mic.
+- No answer? Check `GroqApiKey` is filled in and the game has internet.
+- Look at the BepInEx console for errors.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
